@@ -14,6 +14,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 function MainContent() {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isRevealed, setIsRevealed] = useState(false);
   const { data } = useLanguage();
 
   const selectedProject = data.projects.find(
@@ -22,11 +23,26 @@ function MainContent() {
 
   return (
     <div className="min-h-screen bg-[#0c0d10] text-[#9da3af] relative selection:bg-white/20 selection:text-white overflow-x-hidden">
-      {/* ONTO-inspired signature TUSHAR Preloader */}
-      {loading && <Preloader onFinish={() => setLoading(false)} />}
+      {/* Reverse-mask dissolve TUSHAR Preloader */}
+      {loading && (
+        <Preloader
+          onExitStart={() => setIsRevealed(true)}
+          onFinish={() => setLoading(false)}
+        />
+      )}
 
       {/* Full Screen Content Container (Edge-to-edge layout without bounding round line) */}
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-4 sm:py-6">
+      <div
+        className={`max-w-[1400px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-4 sm:py-6 ${
+          loading
+            ? `transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-150 ${
+                isRevealed
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-2'
+              }`
+            : ''
+        }`}
+      >
         {/* Navigation Bar */}
         <Navbar />
 
