@@ -1,41 +1,43 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { portfolioDataHi, translations } from '../data/translations';
 
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(() => {
-    return localStorage.getItem('portfolio_lang') || 'en';
-  });
+  const [language, setLanguageState] = useState(
+    () => localStorage.getItem('portfolio_lang') || 'en'
+  );
 
-  const setLanguage = (lang) => {
+  const setLanguage = useCallback((lang) => {
     const validLang = lang.toLowerCase() === 'hi' ? 'hi' : 'en';
     setLanguageState(validLang);
     localStorage.setItem('portfolio_lang', validLang);
-  };
+  }, []);
 
-  const t = (path, fallback = '') => {
-    const keys = path.split('.');
-    let current = translations[language] || translations.en;
-    for (const key of keys) {
-      if (current && current[key] !== undefined) {
-        current = current[key];
-      } else {
-        // fallback to english
-        let fallbackVal = translations.en;
-        for (const k of keys) {
-          if (fallbackVal && fallbackVal[k] !== undefined) {
-            fallbackVal = fallbackVal[k];
-          } else {
-            return fallback || path;
+  const t = useCallback(
+    (path, fallback = '') => {
+      const keys = path.split('.');
+      let current = translations[language] || translations.en;
+      for (const key of keys) {
+        if (current && current[key] !== undefined) {
+          current = current[key];
+        } else {
+          let fallbackVal = translations.en;
+          for (const k of keys) {
+            if (fallbackVal && fallbackVal[k] !== undefined) {
+              fallbackVal = fallbackVal[k];
+            } else {
+              return fallback || path;
+            }
           }
+          return fallbackVal;
         }
-        return fallbackVal;
       }
-    }
-    return current;
-  };
+      return current;
+    },
+    [language]
+  );
 
   const data = language === 'hi' ? portfolioDataHi : portfolioData;
 
@@ -43,8 +45,13 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = language === 'hi' ? 'hi' : 'en';
   }, [language]);
 
+  const value = useMemo(
+    () => ({ language, setLanguage, t, data }),
+    [language, setLanguage, t, data]
+  );
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, data }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

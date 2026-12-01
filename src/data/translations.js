@@ -15,6 +15,7 @@ export const translations = {
       projectsBtn: "Projects",
       tagline: "My goal is to write maintainable, clean and understandable code to process development was enjoyable.",
       resumeBtn: "Resume (CV)",
+      downloadCv: "Download CV",
       scrollDown: "Scroll down"
     },
     about: {
@@ -26,7 +27,9 @@ export const translations = {
       toolsTitle: "Developer Tools",
       backendTitle: "Back-end Development",
       coreTitle: "Core Components",
-      cvAria: "View / Download Resume (CV)"
+      cvAria: "View / Download Resume (CV)",
+      viewCvAria: "View Resume (CV)",
+      downloadCvAria: "Download Resume (CV)"
     },
     credentials: {
       title: "Credentials",
@@ -70,7 +73,8 @@ export const translations = {
       siteLine2: "Designed by Tushar /",
       siteLine3: "Powered by React & Tailwind",
       copyEmail: "Copy Email",
-      copied: "Email Copied!"
+      copied: "Email Copied!",
+      downloadCv: "Download CV"
     },
     footer: {
       rights: "All rights reserved.",
@@ -100,6 +104,7 @@ export const translations = {
       projectsBtn: "प्रोजेक्ट्स",
       tagline: "मेरा लक्ष्य स्वच्छ, समझने योग्य और बनाए रखने योग्य कोड लिखना है ताकि विकास प्रक्रिया आनंददायक और प्रभावी हो।",
       resumeBtn: "रिज्यूमे (CV)",
+      downloadCv: "CV डाउनलोड करें",
       scrollDown: "नीचे स्क्रॉल करें"
     },
     about: {
@@ -111,7 +116,9 @@ export const translations = {
       toolsTitle: "डेवलपर टूल्स",
       backendTitle: "बैक-एंड डेवलपमेंट",
       coreTitle: "कोर कॉम्पोनेंट्स",
-      cvAria: "रिज्यूमे (CV) देखें / डाउनलोड करें"
+      cvAria: "रिज्यूमे (CV) देखें / डाउनलोड करें",
+      viewCvAria: "रिज्यूमे (CV) देखें",
+      downloadCvAria: "रिज्यूमे (CV) डाउनलोड करें"
     },
     credentials: {
       title: "योग्यताएं",
@@ -155,7 +162,8 @@ export const translations = {
       siteLine2: "तुषार द्वारा डिज़ाइन किया गया /",
       siteLine3: "React और Tailwind द्वारा संचालित",
       copyEmail: "ईमेल कॉपी करें",
-      copied: "ईमेल कॉपी हो गया!"
+      copied: "ईमेल कॉपी हो गया!",
+      downloadCv: "CV डाउनलोड करें"
     },
     footer: {
       rights: "सर्वाधिकार सुरक्षित।",

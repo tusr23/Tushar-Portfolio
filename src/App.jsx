@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,33 +7,30 @@ import Projects from './components/Projects';
 import Articles from './components/Articles';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CaseStudyModal from './components/CaseStudyModal';
 import Preloader from './components/Preloader';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import BackgroundCanvas from './components/BackgroundCanvas';
+import { LanguageProvider } from './context/LanguageContext';
 
 function MainContent() {
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isRevealed, setIsRevealed] = useState(false);
-  const { data } = useLanguage();
 
-  const selectedProject = data.projects.find(
-    (p) => p.id === selectedProjectId
-  );
+  const handleExitStart = useCallback(() => setIsRevealed(true), []);
+  const handleFinish = useCallback(() => setLoading(false), []);
 
   return (
-    <div className="min-h-screen bg-[#0c0d10] text-[#9da3af] relative selection:bg-white/20 selection:text-white overflow-x-hidden">
-      {/* Reverse-mask dissolve TUSHAR Preloader */}
+    <div className="min-h-screen bg-[#0c0d10] text-[#9da3af] relative selection:bg-white/20 selection:text-white overflow-x-clip">
+      <BackgroundCanvas />
+
       {loading && (
         <Preloader
-          onExitStart={() => setIsRevealed(true)}
-          onFinish={() => setLoading(false)}
+          onExitStart={handleExitStart}
+          onFinish={handleFinish}
         />
       )}
 
-      {/* Full Screen Content Container (Edge-to-edge layout without bounding round line) */}
       <div
-        className={`max-w-[1400px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-4 sm:py-6 ${
+        className={`relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-4 sm:py-6 ${
           loading
             ? `transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-150 ${
                 isRevealed
@@ -43,30 +40,17 @@ function MainContent() {
             : ''
         }`}
       >
-        {/* Navigation Bar */}
         <Navbar />
-
-        {/* All Main Sections in Sequence */}
         <main>
           <Hero />
           <About />
           <Work />
-          <Projects onOpenCaseStudy={(id) => setSelectedProjectId(id)} />
-          <Articles onOpenCaseStudy={(id) => setSelectedProjectId(id)} />
+          <Projects />
+          <Articles />
           <Contact />
         </main>
-
-        {/* Adobe Footer Bar */}
         <Footer />
       </div>
-
-      {/* Deep-Dive Case Study Modal */}
-      {selectedProject && (
-        <CaseStudyModal
-          project={selectedProject}
-          onClose={() => setSelectedProjectId(null)}
-        />
-      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github, Linkedin, FileText } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, FileText, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function About() {
@@ -8,10 +8,6 @@ export default function About() {
 
   return (
     <section id="about" className="py-20 sm:py-28 relative select-none">
-      {/* Delicate Sweeping Background Wireframe Circles (Matching reference design) */}
-      <div className="absolute top-1/2 -right-36 -translate-y-1/2 w-[680px] h-[680px] rounded-full border border-white/[0.05] pointer-events-none" />
-      <div className="absolute top-1/2 -right-12 -translate-y-1/2 w-[480px] h-[480px] rounded-full border border-white/[0.035] pointer-events-none" />
-
       {/* Top Header / Divider */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 mb-12 sm:mb-16 border-b border-white/10">
         <span className="font-mono text-sm text-[#8e929c] tracking-wider flex-shrink-0 pt-1">
@@ -97,22 +93,28 @@ export default function About() {
                 </div>
               </a>
 
-              {/* CV / Resume Dual Badge (Right side of LinkedIn) */}
-              <a
-                href="assets/pdf/Tushar-cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center -space-x-2.5 group cursor-pointer select-none"
-                aria-label={t('about.cvAria', "View / Download Resume (CV)")}
-                title={t('about.cvAria', "View / Download Resume (CV)")}
-              >
-                <div className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#16171d] border border-white/20 flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:-translate-x-1">
+              {/* CV / Resume Dual Badge (View on left, Direct Download on right) */}
+              <div className="flex items-center -space-x-2.5 group select-none">
+                <a
+                  href={personal.resumeUrl || "assets/pdf/Tushar-cv.pdf"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#16171d] border border-white/20 hover:border-white/50 flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:-translate-x-1"
+                  aria-label={t('about.viewCvAria', 'View Resume (CV)')}
+                  title={t('about.viewCvAria', 'View Resume (CV)')}
+                >
                   <FileText size={17} className="stroke-[2.2]" />
-                </div>
-                <div className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-white text-black group-hover:bg-amber-300 group-hover:text-black flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:translate-x-1">
-                  <ArrowUpRight size={20} className="stroke-[2.2]" />
-                </div>
-              </a>
+                </a>
+                <a
+                  href={personal.resumeUrl || "assets/pdf/Tushar-cv.pdf"}
+                  download="Tushar-Patel-CV.pdf"
+                  className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-white text-black hover:bg-amber-300 flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 group-hover:translate-x-1"
+                  aria-label={t('about.downloadCvAria', 'Download Resume (CV)')}
+                  title={t('about.downloadCvAria', 'Download Resume (CV)')}
+                >
+                  <Download size={18} className="stroke-[2.2]" />
+                </a>
+              </div>
             </div>
           </div>
 
