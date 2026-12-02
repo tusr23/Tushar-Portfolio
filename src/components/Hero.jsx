@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowDown,
   Github,
-  Instagram,
   FileText,
   Download
 } from 'lucide-react';
@@ -82,28 +81,6 @@ export default function Hero() {
           >
             <span className="font-bold text-xs lowercase">in</span>
             <span>Linkedin</span>
-          </a>
-
-          <a
-            href="https://x.com/tusr_ptel"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={SOCIAL_PILL_CLASS}
-          >
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-            <span>X (Twitter)</span>
-          </a>
-
-          <a
-            href="https://www.instagram.com/tusr.ptel"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={SOCIAL_PILL_CLASS}
-          >
-            <Instagram size={14} />
-            <span>Instagram</span>
           </a>
 
           <div className="inline-flex items-center gap-2">

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Github, Mail, Instagram, Download } from 'lucide-react';
+import { Github, Mail, Instagram, Facebook, FileText, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const SOCIAL_PILL_CLASS =
@@ -20,6 +20,8 @@ export default function Contact() {
     clearTimeout(copyTimerRef.current);
     copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
   };
+
+  const resumeHref = personal.resumeUrl || 'assets/pdf/Tushar-cv.pdf';
 
   return (
     <section id="contact" className="pt-20 sm:pt-28 pb-8 relative select-none">
@@ -135,14 +137,36 @@ export default function Contact() {
         </a>
 
         <a
-          href={personal.resumeUrl || 'assets/pdf/Tushar-cv.pdf'}
-          download="Tushar-Patel-CV.pdf"
-          aria-label={t('contact.downloadCv', 'Download CV')}
-          title={t('contact.downloadCv', 'Download CV')}
-          className="w-10 h-10 rounded-full bg-white text-black hover:bg-gray-200 inline-flex items-center justify-center transition-all transform hover:-translate-y-0.5 shadow-lg shadow-white/5"
+          href="https://www.facebook.com/tusharp23"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={SOCIAL_PILL_CLASS}
         >
-          <Download size={15} className="stroke-[2.2]" />
+          <Facebook size={14} />
+          <span>Facebook</span>
         </a>
+
+        <div className="inline-flex items-center gap-2">
+          <a
+            href={resumeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs sm:text-[13px] hover:bg-gray-200 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-white/5"
+          >
+            <FileText size={14} className="stroke-[2.2]" />
+            <span>{t('hero.resumeBtn', 'Resume (CV)')}</span>
+          </a>
+
+          <a
+            href={resumeHref}
+            download="Tushar-Patel-CV.pdf"
+            aria-label={t('contact.downloadCv', 'Download CV')}
+            title={t('contact.downloadCv', 'Download CV')}
+            className="w-10 h-10 rounded-full bg-white text-black hover:bg-gray-200 inline-flex items-center justify-center transition-all transform hover:-translate-y-0.5 shadow-lg shadow-white/5"
+          >
+            <Download size={15} className="stroke-[2.2]" />
+          </a>
+        </div>
       </div>
     </section>
   );
