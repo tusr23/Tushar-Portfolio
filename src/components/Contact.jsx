@@ -56,12 +56,15 @@ export default function Contact() {
               {t('contact.header', '... /Contacts ...')}
             </span>
 
-            <div className="flex items-center gap-6 text-xs sm:text-[13px] text-[#9ca0aa] font-sans">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[#9ca0aa] font-sans">
               <a href="#home" className="hover:text-white transition-colors">
                 {t('contact.mainNav', 'Main')}
               </a>
               <a href="#about" className="hover:text-white transition-colors">
                 {t('nav.about', 'About')}
+              </a>
+              <a href="#credentials" className="hover:text-white transition-colors">
+                {t('nav.credentials', 'Credentials')}
               </a>
               <a href="#projects" className="hover:text-white transition-colors">
                 {t('nav.projects', 'Projects')}

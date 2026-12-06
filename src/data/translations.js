@@ -29,7 +29,16 @@ export const translations = {
       coreTitle: "Core Components",
       cvAria: "View / Download Resume (CV)",
       viewCvAria: "View Resume (CV)",
-      downloadCvAria: "Download Resume (CV)"
+      downloadCvAria: "Download Resume (CV)",
+      flipPhoto: "Flip",
+      flipPhotoAria: "Flip portrait photo",
+      flipFooterLabel: "GDG • DEVFEST",
+      flipFooterThirdLabel: "BHUBANESWAR",
+      flipFooterFourthLabel: "CENTURION UNIVERSITY",
+      tabPortrait: "Profile",
+      tabDevFest: "DevFest",
+      tabCity: "Bhubaneswar",
+      tabCampus: "Centurion"
     },
     credentials: {
       title: "Credentials",
@@ -118,7 +127,16 @@ export const translations = {
       coreTitle: "कोर कॉम्पोनेंट्स",
       cvAria: "रिज्यूमे (CV) देखें / डाउनलोड करें",
       viewCvAria: "रिज्यूमे (CV) देखें",
-      downloadCvAria: "रिज्यूमे (CV) डाउनलोड करें"
+      downloadCvAria: "रिज्यूमे (CV) डाउनलोड करें",
+      flipPhoto: "पलटें",
+      flipPhotoAria: "पोर्ट्रेट फोटो पलटें",
+      flipFooterLabel: "GDG • डेवफेस्ट",
+      flipFooterThirdLabel: "भुवनेश्वर",
+      flipFooterFourthLabel: "सेंचुरियन यूनिवर्सिटी",
+      tabPortrait: "प्रोफ़ाइल",
+      tabDevFest: "डेवफेस्ट",
+      tabCity: "भुवनेश्वर",
+      tabCampus: "सेंचुरियन"
     },
     credentials: {
       title: "योग्यताएं",

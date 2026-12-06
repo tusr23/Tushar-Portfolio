@@ -1,10 +1,117 @@
-import React from 'react';
-import { ArrowUpRight, Github, Linkedin, FileText, Download } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  FileText,
+  Download,
+  Bookmark,
+  User,
+  Code2,
+  MapPin,
+  GraduationCap,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+
+const CARD_FOOTER_STEPS = [
+  { num: '01', baseClass: 'text-white/45' },
+  { num: '02', baseClass: 'text-white/45' },
+  { num: '03', baseClass: 'text-white/45' },
+  { num: '04', baseClass: 'text-white/30' },
+  { num: '05', baseClass: 'text-white/20' },
+  { num: '06', baseClass: 'text-white/10' },
+];
 
 export default function About() {
   const { t, data, language } = useLanguage();
   const { personal, bentoSkills } = data;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const photos = [
+    {
+      id: 'portrait',
+      src: personal.aboutImg || personal.portraitImg,
+      alt: `${personal.firstName} ${personal.lastName}`,
+      tabLabel: t('about.tabPortrait', 'Profile'),
+      Icon: User,
+      isCutout: true,
+    },
+    {
+      id: 'devfest',
+      src: personal.aboutAltImg || 'assets/img/tushar-about-alt.jpg',
+      alt: `${personal.firstName} ${personal.lastName} — DevFest Bhubaneswar`,
+      tabLabel: t('about.tabDevFest', 'DevFest'),
+      Icon: Code2,
+      objectPosition: 'object-[center_28%]',
+      activeStep: '02',
+      footerLabel: t('about.flipFooterLabel', 'GDG • DEVFEST'),
+    },
+    {
+      id: 'bhubaneswar',
+      src: personal.aboutThirdImg || 'assets/img/tushar-about-alt-3.jpg',
+      alt: `${personal.firstName} ${personal.lastName} — Bhubaneswar`,
+      tabLabel: t('about.tabCity', 'Bhubaneswar'),
+      Icon: MapPin,
+      objectPosition: 'object-center',
+      activeStep: '03',
+      footerLabel: t('about.flipFooterThirdLabel', 'BHUBANESWAR'),
+    },
+    {
+      id: 'centurion',
+      src: personal.aboutFourthImg || 'assets/img/tushar-about-alt-4.jpg',
+      alt: `${personal.firstName} ${personal.lastName} — Centurion University`,
+      tabLabel: t('about.tabCampus', 'Centurion'),
+      Icon: GraduationCap,
+      objectPosition: 'object-center',
+      activeStep: '04',
+      footerLabel: t('about.flipFooterFourthLabel', 'CENTURION UNIVERSITY'),
+    },
+  ];
+
+  const renderFaceContent = (photo) => {
+    if (photo.isCutout) {
+      return (
+        <>
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-[#16171d]/60 to-transparent pointer-events-none" />
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            decoding="sync"
+            className="w-auto h-[85%] max-h-full object-contain object-bottom grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500 relative z-10"
+          />
+        </>
+      );
+    }
+
+    return (
+      <>
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          decoding="sync"
+          className={`absolute inset-0 w-full h-full object-cover ${photo.objectPosition}`}
+        />
+
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050608] via-[#050608]/75 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 px-5 sm:px-6 pb-4 sm:pb-5 flex items-center justify-between gap-3 z-10 pointer-events-none">
+          <div className="inline-flex items-center gap-2 min-w-0">
+            <Bookmark size={14} className="fill-white text-white shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.06em] uppercase text-white font-sans truncate">
+              {photo.footerLabel}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 font-sans font-semibold text-[10px] sm:text-[11px] tracking-tight tabular-nums">
+            {CARD_FOOTER_STEPS.map(({ num, baseClass }) => (
+              <span key={num} className={num === photo.activeStep ? 'text-white' : baseClass}>
+                {num}
+              </span>
+            ))}
+          </div>
+        </div>
+      </>
+    );
+  };
 
   return (
     <section id="about" className="py-20 sm:py-28 relative select-none">
@@ -159,15 +266,58 @@ export default function About() {
 
         {/* ================= RIGHT COLUMN: PORTRAIT PHOTO CARD ================= */}
         <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
-          <div className="w-full max-w-[310px] sm:max-w-[340px] aspect-[3.2/4] rounded-[32px] overflow-hidden bg-[#111216] border border-white/15 hover:border-white/35 shadow-2xl relative group flex items-end justify-center cursor-pointer transition-all duration-500">
-            {/* Subtle atmospheric ambient glow behind the cutout */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-[#16171d]/60 to-transparent pointer-events-none" />
+          <div className="w-full max-w-[310px] sm:max-w-[340px] flex flex-col items-center gap-4">
+            <div className="w-full aspect-[3.2/4] rounded-[32px] overflow-hidden bg-[#111216] border border-white/15 hover:border-white/35 shadow-2xl relative shrink-0 transition-colors duration-500">
+              <div
+                className="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+              >
+                {photos.map((photo) => (
+                  <div
+                    key={photo.id}
+                    className="w-full h-full shrink-0 relative group flex items-end justify-center"
+                  >
+                    {renderFaceContent(photo)}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-            <img
-              src={personal.aboutImg || personal.portraitImg}
-              alt={`${personal.firstName} ${personal.lastName}`}
-              className="w-auto h-[85%] max-h-full object-contain object-bottom grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500 relative z-10"
-            />
+            {/* Expanding Pill Switcher Bar */}
+            <div
+              role="tablist"
+              aria-label="Portrait gallery switcher"
+              className="w-full rounded-full bg-white p-1.5 shadow-2xl shadow-black/40 border border-white/20 flex items-center justify-between gap-1"
+            >
+              {photos.map((photo, index) => {
+                const isSelected = activeIndex === index;
+                const IconComponent = photo.Icon;
+
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={photo.tabLabel}
+                    title={photo.tabLabel}
+                    onClick={() => setActiveIndex(index)}
+                    className={`inline-flex items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none ${
+                      isSelected
+                        ? 'bg-[#131418] text-white px-3.5 sm:px-4 py-2.5 gap-2 shadow-md'
+                        : 'text-[#131418]/75 hover:text-[#131418] hover:bg-black/5 px-3 py-2.5'
+                    }`}
+                  >
+                    <IconComponent size={17} strokeWidth={1.9} className="shrink-0" />
+                    {isSelected && (
+                      <span className="text-xs font-medium font-sans whitespace-nowrap">
+                        {photo.tabLabel}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
