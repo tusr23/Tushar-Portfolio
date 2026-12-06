@@ -12,9 +12,9 @@ export const portfolioData = {
     resumeUrl: "assets/pdf/Tushar-cv.pdf",
     portraitImg: "assets/img/tushar-perfil.png",
     aboutImg: "assets/img/tushar-about.png",
-    aboutAltImg: "assets/img/tushar-about-alt.jpg",
-    aboutThirdImg: "assets/img/tushar-about-alt-3.jpg",
-    aboutFourthImg: "assets/img/tushar-about-alt-4.jpg"
+    aboutDevfestImg: "assets/img/tushar-devfest.jpg",
+    aboutBhubaneswarImg: "assets/img/tushar-bhubaneswar.jpg",
+    aboutCenturionImg: "assets/img/tushar-centurion.jpg"
   },
 
   socials: [

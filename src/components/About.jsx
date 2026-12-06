@@ -38,7 +38,7 @@ export default function About() {
     },
     {
       id: 'devfest',
-      src: personal.aboutAltImg || 'assets/img/tushar-about-alt.jpg',
+      src: personal.aboutDevfestImg || 'assets/img/tushar-devfest.jpg',
       alt: `${personal.firstName} ${personal.lastName} — DevFest Bhubaneswar`,
       tabLabel: t('about.tabDevFest', 'DevFest'),
       Icon: Code2,
@@ -48,7 +48,7 @@ export default function About() {
     },
     {
       id: 'bhubaneswar',
-      src: personal.aboutThirdImg || 'assets/img/tushar-about-alt-3.jpg',
+      src: personal.aboutBhubaneswarImg || 'assets/img/tushar-bhubaneswar.jpg',
       alt: `${personal.firstName} ${personal.lastName} — Bhubaneswar`,
       tabLabel: t('about.tabCity', 'Bhubaneswar'),
       Icon: MapPin,
@@ -58,7 +58,7 @@ export default function About() {
     },
     {
       id: 'centurion',
-      src: personal.aboutFourthImg || 'assets/img/tushar-about-alt-4.jpg',
+      src: personal.aboutCenturionImg || 'assets/img/tushar-centurion.jpg',
       alt: `${personal.firstName} ${personal.lastName} — Centurion University`,
       tabLabel: t('about.tabCampus', 'Centurion'),
       Icon: GraduationCap,
