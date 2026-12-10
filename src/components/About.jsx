@@ -266,7 +266,7 @@ export default function About() {
 
         {/* ================= RIGHT COLUMN: PORTRAIT PHOTO CARD ================= */}
         <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
-          <div className="w-full max-w-[310px] sm:max-w-[340px] flex flex-col items-center gap-4">
+          <div className="w-full max-w-[310px] sm:max-w-[340px] flex flex-col items-center gap-12">
             <div className="w-full aspect-[3.2/4] rounded-[32px] overflow-hidden bg-[#111216] border border-white/15 hover:border-white/35 shadow-2xl relative shrink-0 transition-colors duration-500">
               <div
                 className="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -287,7 +287,7 @@ export default function About() {
             <div
               role="tablist"
               aria-label="Portrait gallery switcher"
-              className="w-full rounded-full bg-white p-1.5 shadow-2xl shadow-black/40 border border-white/20 flex items-center justify-between gap-1"
+              className="max-w-full rounded-full bg-white p-1 shadow-xl shadow-black/40 border border-white/20 inline-flex items-center gap-0.5"
             >
               {photos.map((photo, index) => {
                 const isSelected = activeIndex === index;
@@ -302,15 +302,14 @@ export default function About() {
                     aria-label={photo.tabLabel}
                     title={photo.tabLabel}
                     onClick={() => setActiveIndex(index)}
-                    className={`inline-flex items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-[#131418] text-white px-3.5 sm:px-4 py-2.5 gap-2 shadow-md'
-                        : 'text-[#131418]/75 hover:text-[#131418] hover:bg-black/5 px-3 py-2.5'
-                    }`}
+                    className={`inline-flex items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none ${isSelected
+                      ? 'bg-[#131418] text-white px-3 py-1.5 gap-1.5 shadow-md'
+                      : 'text-[#131418]/75 hover:text-[#131418] hover:bg-black/5 px-2.5 py-1.5'
+                      }`}
                   >
-                    <IconComponent size={17} strokeWidth={1.9} className="shrink-0" />
+                    <IconComponent size={14} strokeWidth={2} className="shrink-0" />
                     {isSelected && (
-                      <span className="text-xs font-medium font-sans whitespace-nowrap">
+                      <span className="text-[11px] font-medium font-sans whitespace-nowrap">
                         {photo.tabLabel}
                       </span>
                     )}

@@ -17,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-white/10 py-5 sm:py-6 mt-16 select-none text-xs text-[#8e929c]">
       <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
-        
+
         {/* Left Side: All rights reserved */}
         <div className="flex items-center gap-2">
           <span className="text-[#8e929c] text-xs">
@@ -27,7 +27,7 @@ export default function Footer() {
 
         {/* Right Side: Language & Do not sell or share my personal information */}
         <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center sm:justify-end text-[11px] sm:text-xs">
-          
+
           {/* Language Selector */}
           <div className="relative">
             <button
@@ -49,9 +49,8 @@ export default function Footer() {
                       setLanguage(l.code);
                       setLangOpen(false);
                     }}
-                    className={`text-left px-3 py-1 rounded-lg text-xs hover:bg-white/10 transition-colors ${
-                      language === l.code ? 'text-white font-semibold' : 'text-gray-400'
-                    }`}
+                    className={`text-left px-3 py-1 rounded-lg text-xs hover:bg-white/10 transition-colors ${language === l.code ? 'text-white font-semibold' : 'text-gray-400'
+                      }`}
                   >
                     {l.label}
                   </button>
@@ -61,8 +60,8 @@ export default function Footer() {
           </div>
 
           {/* Do not sell or share my personal information */}
-          <a 
-            href="#contact" 
+          <a
+            href="#contact"
             className="hover:text-white transition-colors text-[#8e929c]"
           >
             {t('footer.privacy', 'Do not sell or share my personal information')}
