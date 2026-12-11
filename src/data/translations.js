@@ -38,7 +38,9 @@ export const translations = {
       tabPortrait: "Profile",
       tabDevFest: "DevFest",
       tabCity: "Bhubaneswar",
-      tabCampus: "Centurion"
+      tabCampus: "Centurion",
+      prevPhotoAria: "Previous photo",
+      nextPhotoAria: "Next photo"
     },
     credentials: {
       title: "Credentials",
@@ -136,7 +138,9 @@ export const translations = {
       tabPortrait: "प्रोफ़ाइल",
       tabDevFest: "डेवफेस्ट",
       tabCity: "भुवनेश्वर",
-      tabCampus: "सेंचुरियन"
+      tabCampus: "सेंचुरियन",
+      prevPhotoAria: "पिछला फोटो",
+      nextPhotoAria: "अगला फोटो"
     },
     credentials: {
       title: "योग्यताएं",

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   ArrowUpRight,
   Github,
@@ -10,6 +10,8 @@ import {
   Code2,
   MapPin,
   GraduationCap,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -26,6 +28,10 @@ export default function About() {
   const { t, data, language } = useLanguage();
   const { personal, bentoSkills } = data;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStateRef = useRef(null);
+  const suppressClickRef = useRef(false);
 
   const photos = [
     {
@@ -68,6 +74,80 @@ export default function About() {
     },
   ];
 
+  const handlePointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStateRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      pointerId: e.pointerId,
+      lockedHorizontal: false,
+    };
+  };
+
+  const handlePointerMove = (e) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+
+    if (!drag.lockedHorizontal) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+        dragStateRef.current = null;
+        setIsDragging(false);
+        setDragOffset(0);
+        return;
+      }
+      if (Math.abs(dx) <= 6) return;
+
+      drag.lockedHorizontal = true;
+      setIsDragging(true);
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+
+    const atStartEdge = activeIndex === 0 && dx > 0;
+    const atEndEdge = activeIndex === photos.length - 1 && dx < 0;
+    setDragOffset(atStartEdge || atEndEdge ? dx * 0.35 : dx);
+  };
+
+  const handlePointerEnd = (e) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - drag.x;
+    const wasHorizontal = drag.lockedHorizontal;
+    dragStateRef.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    if (!wasHorizontal) return;
+
+    suppressClickRef.current = true;
+    const threshold = 48;
+    if (dx < -threshold && activeIndex < photos.length - 1) {
+      setActiveIndex((prev) => prev + 1);
+    } else if (dx > threshold && activeIndex > 0) {
+      setActiveIndex((prev) => prev - 1);
+    }
+  };
+
+  const goToPrev = () => setActiveIndex((prev) => (prev - 1 + photos.length) % photos.length);
+  const goToNext = () => setActiveIndex((prev) => (prev + 1) % photos.length);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToNext();
+    }
+  };
+
   const renderFaceContent = (photo) => {
     if (photo.isCutout) {
       return (
@@ -77,7 +157,8 @@ export default function About() {
             src={photo.src}
             alt={photo.alt}
             decoding="sync"
-            className="w-auto h-[85%] max-h-full object-contain object-bottom grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500 relative z-10"
+            draggable={false}
+            className="w-auto h-[85%] max-h-full object-contain object-bottom grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500 relative z-10 pointer-events-none"
           />
         </>
       );
@@ -89,7 +170,8 @@ export default function About() {
           src={photo.src}
           alt={photo.alt}
           decoding="sync"
-          className={`absolute inset-0 w-full h-full object-cover ${photo.objectPosition}`}
+          draggable={false}
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none ${photo.objectPosition}`}
         />
 
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050608] via-[#050608]/75 to-transparent pointer-events-none" />
@@ -266,11 +348,25 @@ export default function About() {
 
         {/* ================= RIGHT COLUMN: PORTRAIT PHOTO CARD ================= */}
         <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
-          <div className="w-full max-w-[310px] sm:max-w-[340px] flex flex-col items-center gap-12">
-            <div className="w-full aspect-[3.2/4] rounded-[32px] overflow-hidden bg-[#111216] border border-white/15 hover:border-white/35 shadow-2xl relative shrink-0 transition-colors duration-500">
+          <div
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+            className="w-full max-w-[310px] sm:max-w-[340px] flex flex-col items-center gap-12 focus:outline-none"
+          >
+            <div
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+              onDragStart={(e) => e.preventDefault()}
+              className="w-full aspect-[3.2/4] rounded-[32px] overflow-hidden bg-[#111216] border border-white/15 hover:border-white/35 shadow-2xl relative shrink-0 transition-colors duration-500 touch-pan-y cursor-grab active:cursor-grabbing select-none"
+            >
               <div
-                className="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+                className="flex w-full h-full"
+                style={{
+                  transform: `translateX(calc(-${activeIndex * 100}% + ${dragOffset}px))`,
+                  transition: isDragging ? 'none' : 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
               >
                 {photos.map((photo) => (
                   <div
@@ -281,6 +377,38 @@ export default function About() {
                   </div>
                 ))}
               </div>
+
+              {[
+                {
+                  label: t('about.prevPhotoAria', 'Previous photo'),
+                  onClick: goToPrev,
+                  positionClass: 'left-0',
+                  Icon: ChevronLeft,
+                },
+                {
+                  label: t('about.nextPhotoAria', 'Next photo'),
+                  onClick: goToNext,
+                  positionClass: 'right-0',
+                  Icon: ChevronRight,
+                },
+              ].map(({ label, onClick, positionClass, Icon }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    if (suppressClickRef.current) {
+                      suppressClickRef.current = false;
+                      return;
+                    }
+                    onClick();
+                  }}
+                  aria-label={label}
+                  title={label}
+                  className={`absolute ${positionClass} inset-y-0 w-1/4 z-20 opacity-0 flex items-center justify-center cursor-pointer`}
+                >
+                  <Icon size={16} strokeWidth={2.2} />
+                </button>
+              ))}
             </div>
 
             {/* Expanding Pill Switcher Bar */}
